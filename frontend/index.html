@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CampusCloud — a student records and cloud deployment demonstration.">
+<title>CampusCloud | Student Management</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#overview"><span class="brandmark" aria-hidden="true">C</span><span>CampusCloud<small>Student management</small></span></a>
+<nav aria-label="Main navigation">
+<button class="nav active" data-view="overview"><span aria-hidden="true">▦</span> Overview</button>
+<button class="nav" data-view="students"><span aria-hidden="true">☷</span> Student directory</button>
+<button class="nav" data-view="deployment"><span aria-hidden="true">◇</span> Cloud connection</button>
+</nav>
+<div class="side-bottom"><div class="side-label">WORKSPACE</div><div class="workspace"><span class="workspace-icon">CC</span><div>Cloud internship<small>Portfolio project</small></div></div><p>Use fictional records only.</p></div>
+</aside>
+<div class="main">
+<header class="topbar"><div class="breadcrumb">CampusCloud <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><span class="mode" id="mode"><i></i> Sample preview</span><button id="connectBtn" class="btn outline">Connect cloud</button></div></header>
+<main class="content">
+<section id="overview" class="view">
+<div class="page-heading"><div><h1>Student overview</h1><p>Manage academic records and explore your student population.</p></div><button class="btn primary" data-add>+ Add student</button></div>
+<div class="notice" id="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong id="noticeTitle">You're viewing fictional sample data</strong><p id="noticeText">Explore the dashboard, or connect your deployed backend to work with MongoDB Atlas.</p></div><button id="noticeAction" class="text-btn">Connect cloud →</button></div>
+<div class="metrics">
+<article class="metric"><div class="metric-label">Total students <span class="metric-icon blue">▤</span></div><strong id="total">0</strong><p>Records in this workspace</p></article>
+<article class="metric"><div class="metric-label">Active students <span class="metric-icon green">●</span></div><strong id="active">0</strong><p>Currently enrolled</p></article>
+<article class="metric"><div class="metric-label">Departments <span class="metric-icon violet">▥</span></div><strong id="departments">0</strong><p>Represented in records</p></article>
+<article class="metric"><div class="metric-label">Graduated <span class="metric-icon amber">✓</span></div><strong id="graduated">0</strong><p>Completed studies</p></article>
+</div>
+<div class="overview-grid">
+<section class="panel chartpanel"><div class="panel-head"><div><h2>Department distribution</h2><p>Students by department</p></div><span id="deptCount" class="chip">0 departments</span></div><div id="deptChart" class="bars"></div></section>
+<section class="panel statuspanel"><div class="panel-head"><div><h2>Enrollment status</h2><p>Current record breakdown</p></div></div><div class="ring-wrap"><div id="donut" class="donut"><div><strong id="donutTotal">0</strong><small>Students</small></div></div><div id="legend" class="legend"></div></div></section>
+</div>
+<section class="panel"><div class="panel-head"><div><h2>Student records</h2><p>First five records in your directory</p></div><button class="text-btn" data-go="students">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll number</th><th>Department</th><th>Year</th><th>Status</th></tr></thead><tbody id="overviewRows"></tbody></table></div></section>
+</section>
+<section id="students" class="view" hidden>
+<div class="page-heading"><div><h1>Student directory</h1><p>Search, update and organize student records.</p></div><div class="actions"><button class="btn outline" id="export">↓ Export CSV</button><button class="btn primary" data-add>+ Add student</button></div></div>
+<section class="panel"><div class="panel-head"><div><h2>All students</h2><p id="resultCount">0 records</p></div><button class="btn outline" id="refresh">↻ Refresh</button></div>
+<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search name or roll number" aria-label="Search students"></label><select id="deptFilter" aria-label="Filter by department"><option value="">All departments</option></select><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Graduated</option><option>On hold</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll number</th><th>Department</th><th>Year</th><th>Status</th><th>Actions</th></tr></thead><tbody id="directoryRows"></tbody></table></div><div class="table-foot" id="tableFoot"></div></section>
+</section>
+<section id="deployment" class="view" hidden>
+<div class="page-heading"><div><h1>Cloud connection</h1><p>Verify your deployed service and database connectivity.</p></div><button class="btn primary" id="cloudAction">Connect cloud</button></div>
+<section class="panel"><div class="panel-head"><div><h2>Deployment architecture</h2><p>Frontend and API are hosted separately.</p></div></div><div class="architecture"><div><span class="cloud-icon">V</span><h3>Vercel</h3><p>Frontend</p><small id="frontOrigin"></small></div><span class="arrow">→</span><div><span class="cloud-icon">R</span><h3>Render</h3><p>Flask API</p><small id="apiOrigin"></small></div><span class="arrow">→</span><div><span class="cloud-icon">M</span><h3>MongoDB Atlas</h3><p>Cloud database</p><small id="databaseInfo">Not verified</small></div></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Connection diagnostics</h2><p>Results are measured from the configured service.</p></div><button class="btn outline" id="check">Run checks</button></div><div class="checks"><div><strong>API health</strong><p id="healthCheck">Not checked</p></div><div><strong>Database connectivity</strong><p id="dbCheck">Connect with a demo token to verify</p></div><div><strong>Access mode</strong><p id="accessCheck">Sample preview</p></div></div></section>
+</section>
+<footer>CampusCloud <span>·</span> Cloud Computing Internship <span>·</span> Classroom demonstration</footer>
+</main></div></div>
+<dialog id="connectDialog"><form id="connectForm"><div class="dialog-head"><div><h2>Connect your cloud</h2><p>Use the Render URL configured in config.js.</p></div><button type="button" class="close" data-close="connectDialog" aria-label="Close">×</button></div><label for="cloudToken">Private demo token</label><input id="cloudToken" type="password" required autocomplete="off" placeholder="Enter your token"><p class="help">Set this value in Render's DEMO_TOKEN variable. It is kept in memory only.</p><p id="connectError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="btn outline" data-close="connectDialog">Cancel</button><button class="btn primary" type="submit" id="connectSubmit">Connect</button></div></form></dialog>
+<dialog id="studentDialog"><form id="studentForm"><div class="dialog-head"><div><h2 id="formTitle">Add student</h2><p>Enter fictional student information.</p></div><button type="button" class="close" data-close="studentDialog" aria-label="Close">×</button></div>
+<label for="name">Full name</label><input id="name" required maxlength="80" placeholder="Sample Student">
+<label for="roll">Roll number</label><input id="roll" required maxlength="40" pattern="[A-Za-z0-9_\-]+" placeholder="DEMO001">
+<label for="department">Department</label><select id="department" required><option value="">Choose department</option><option>Computer Science</option><option>Information Technology</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Business Administration</option><option>Other</option></select>
+<div class="form-grid"><div><label for="year">Academic year</label><select id="year"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></div><div><label for="studentStatus">Status</label><select id="studentStatus"><option>Active</option><option>Graduated</option><option>On hold</option></select></div></div>
+<p id="formError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="btn outline" data-close="studentDialog">Cancel</button><button class="btn primary" id="saveStudent">Save student</button></div></form></dialog>
+<dialog id="deleteDialog"><form id="deleteForm"><div class="dialog-head"><h2>Delete student?</h2><button type="button" class="close" data-close="deleteDialog" aria-label="Close">×</button></div><p id="deleteText"></p><p class="error" id="deleteError" role="alert"></p><div class="dialog-actions"><button type="button" class="btn outline" data-close="deleteDialog">Cancel</button><button class="btn danger" id="deleteSubmit">Delete record</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
